@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 
 from database import engine
 from models import Base
@@ -51,6 +51,11 @@ from schemas import UserCreate
 
 @app.post("/signup")
 def signup(user: UserCreate, db: Session = Depends(get_db)):
+    # Email pehle se registered hai ya nahi (schemas.py email ko lowercase kar deta hai)
+    existing_user = db.query(User).filter(User.email == user.email).first()
+    if existing_user:
+        raise HTTPException(status_code=400, detail="This email is already registered")
+
     hashed_password = pwd_context.hash(user.password)
     new_user = User(name=user.name, email=user.email, password=hashed_password)
     db.add(new_user)
@@ -60,6 +65,8 @@ def signup(user: UserCreate, db: Session = Depends(get_db)):
 
 @app.post("/login")
 def login(email: str, password: str, db: Session = Depends(get_db)):
+    # Signup mein email lowercase save hota hai, isliye yahan bhi lowercase karna zaroori hai
+    email = email.strip().lower()
     user = db.query(User).filter(User.email == email).first()
     if not user or not pwd_context.verify(password, user.password):
         return {"error": "Invalid email or password"}
