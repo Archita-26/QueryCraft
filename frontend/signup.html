@@ -1,85 +1,313 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>QueryCraft - Sign Up</title>
-<style>
-  body { font-family: Arial, sans-serif; margin: 0; background: #0f172a; color: white; }
-  header { padding: 20px 40px; background: #1e293b; display: flex; justify-content: space-between; align-items: center; }
-  header h1 { color: #38bdf8; }
-  nav a { color: white; margin-left: 20px; text-decoration: none; font-weight: bold; }
-  .form-box { max-width: 400px; margin: 60px auto; background: #1e293b; padding: 30px; border-radius: 10px; }
-  .form-box h2 { margin-top: 0; }
-  input { width: 100%; padding: 12px; margin: 8px 0 16px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: white; box-sizing: border-box; }
-  .btn { width: 100%; background: #38bdf8; color: #0f172a; padding: 12px; border: none; border-radius: 6px; font-weight: bold; font-size: 16px; cursor: pointer; }
-  #msg { margin-top: 15px; font-weight: bold; }
-  a.link { color: #38bdf8; }
-</style>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <title>QueryCraft - Sign Up</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #0f172a;
+        color: white;
+      }
+      header {
+        padding: 20px 40px;
+        background: #1e293b;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      header h1 {
+        color: #38bdf8;
+      }
+      nav a {
+        color: white;
+        margin-left: 20px;
+        text-decoration: none;
+        font-weight: bold;
+      }
+      .form-box {
+        max-width: 420px;
+        margin: 50px auto;
+        background: #1e293b;
+        padding: 30px;
+        border-radius: 10px;
+      }
+      .form-box h2 {
+        margin-top: 0;
+      }
+      .field-group {
+        margin-bottom: 16px;
+      }
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 14px;
+      }
+      input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 6px;
+        border: 1px solid #334155;
+        background: #0f172a;
+        color: white;
+        box-sizing: border-box;
+      }
+      /* Password input with Show/Hide button inside */
+      .password-wrap {
+        position: relative;
+      }
+      .password-wrap input {
+        padding-right: 64px;
+      }
+      .toggle-btn {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        color: #38bdf8;
+        font-weight: bold;
+        font-size: 13px;
+        cursor: pointer;
+        padding: 4px 6px;
+      }
+      /* Per-field error text */
+      .field-error {
+        color: #ef4444;
+        font-size: 13px;
+        margin-top: 6px;
+        min-height: 16px;
+      }
+      /* Live password checklist */
+      .rules-list {
+        list-style: none;
+        padding: 10px 12px;
+        margin: 8px 0 0;
+        background: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+      .rules-list li {
+        margin: 4px 0;
+        color: #ef4444;
+      }
+      .rules-list li.valid {
+        color: #22c55e;
+      }
+      .btn {
+        width: 100%;
+        background: #38bdf8;
+        color: #0f172a;
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 6px;
+      }
+      #msg {
+        margin-top: 15px;
+        font-weight: bold;
+        font-size: 14px;
+      }
+      a.link {
+        color: #38bdf8;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>QueryCraft</h1>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="questions.html">Practice</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </header>
 
-<header>
-  <h1>QueryCraft</h1>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="questions.html">Practice</a>
-    <a href="login.html">Login</a>
-  </nav>
-</header>
+    <div class="form-box">
+      <h2>Create Account</h2>
 
-<div class="form-box">
-  <h2>Create Account</h2>
-  <label>Name</label>
-  <input type="text" id="name" placeholder="Your name">
-  <label>Email</label>
-  <input type="email" id="email" placeholder="you@example.com">
-  <label>Password</label>
-  <input type="password" id="password" placeholder="Choose a password">
-  <button class="btn" onclick="signup()">Sign Up</button>
-  <div id="msg"></div>
-  <p>Already have an account? <a class="link" href="login.html">Login</a></p>
-</div>
+      <form onsubmit="signup(event)">
+        <div class="field-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Your name" />
+          <div id="name-error" class="field-error"></div>
+        </div>
 
-<script>
-async function signup() {
-  const name = document.getElementById('name').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const password = document.getElementById('password').value;
-  const msg = document.getElementById('msg');
+        <div class="field-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@gmail.com" />
+          <div id="email-error" class="field-error"></div>
+        </div>
 
-  if (!name || !email || !password) {
-    msg.style.color = '#ef4444';
-    msg.innerText = 'Please fill all fields';
-    return;
-  }
+        <div class="field-group">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="password"
+              placeholder="Choose a strong password"
+              oninput="checkPasswordRules()"
+            />
+            <button
+              type="button"
+              id="toggle-password"
+              class="toggle-btn"
+              onclick="togglePassword()"
+            >
+              Show
+            </button>
+          </div>
+          <div id="password-error" class="field-error"></div>
 
-  try {
-    const res = await fetch('http://127.0.0.1:8000/signup', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, password })
-    });
+          <!-- Live password checklist: updates red cross -> green tick while typing -->
+          <ul class="rules-list" id="password-rules">
+            <li id="rule-length">✗ At least 8 characters</li>
+            <li id="rule-upper">✗ At least 1 uppercase letter (A-Z)</li>
+            <li id="rule-lower">✗ At least 1 lowercase letter (a-z)</li>
+            <li id="rule-number">✗ At least 1 number (0-9)</li>
+            <li id="rule-special">✗ At least 1 special character (@, #, !, etc.)</li>
+          </ul>
+        </div>
 
-    if (!res.ok) {
-      msg.style.color = '#ef4444';
-      msg.innerText = 'Signup failed. This email may already be registered.';
-      return;
-    }
+        <button type="submit" class="btn">Sign Up</button>
+      </form>
 
-    const data = await res.json();
-    localStorage.setItem('user_id', data.user_id);
-    localStorage.setItem('user_name', name);
-    localStorage.setItem('show_welcome', '1');
+      <div id="msg"></div>
+      <p>
+        Already have an account? <a class="link" href="login.html">Login</a>
+      </p>
+    </div>
 
-    msg.style.color = '#22c55e';
-    msg.innerText = 'Account created! Taking you to practice...';
-    setTimeout(() => window.location.href = 'questions.html', 1000);
-  } catch (err) {
-    msg.style.color = '#ef4444';
-    msg.innerText = 'Something went wrong. Is the server running?';
-  }
-}
-</script>
+    <script>
+      // Show or hide the password text
+      function togglePassword() {
+        const passInput = document.getElementById("password");
+        const toggleBtn = document.getElementById("toggle-password");
 
-</body>
+        if (passInput.type === "password") {
+          passInput.type = "text";
+          toggleBtn.innerText = "Hide";
+        } else {
+          passInput.type = "password";
+          toggleBtn.innerText = "Show";
+        }
+      }
+
+      // Helper to update one rule item (red cross or green tick)
+      function updateRule(elementId, passed, label) {
+        const el = document.getElementById(elementId);
+        if (passed) {
+          el.classList.add("valid");
+          el.innerText = "✓ " + label;
+        } else {
+          el.classList.remove("valid");
+          el.innerText = "✗ " + label;
+        }
+      }
+
+      // Check all 5 password rules live while the user types
+      function checkPasswordRules() {
+        const val = document.getElementById("password").value;
+        updateRule("rule-length", val.length >= 8, "At least 8 characters");
+        updateRule("rule-upper", /[A-Z]/.test(val), "At least 1 uppercase letter (A-Z)");
+        updateRule("rule-lower", /[a-z]/.test(val), "At least 1 lowercase letter (a-z)");
+        updateRule("rule-number", /[0-9]/.test(val), "At least 1 number (0-9)");
+        updateRule(
+          "rule-special",
+          /[^A-Za-z0-9]/.test(val),
+          "At least 1 special character (@, #, !, etc.)"
+        );
+      }
+
+      // Clear previous per-field and form-level messages
+      function clearErrors() {
+        document.getElementById("name-error").innerText = "";
+        document.getElementById("email-error").innerText = "";
+        document.getElementById("password-error").innerText = "";
+        document.getElementById("msg").innerText = "";
+      }
+
+      async function signup(event) {
+        event.preventDefault();
+        clearErrors();
+
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const msg = document.getElementById("msg");
+
+        // Quick client-side empty check
+        let hasEmpty = false;
+        if (!name) {
+          document.getElementById("name-error").innerText = "Please enter your name";
+          hasEmpty = true;
+        }
+        if (!email) {
+          document.getElementById("email-error").innerText = "Please enter your email";
+          hasEmpty = true;
+        }
+        if (!password) {
+          document.getElementById("password-error").innerText = "Please enter a password";
+          hasEmpty = true;
+        }
+        if (hasEmpty) return;
+
+        try {
+          const res = await fetch("http://127.0.0.1:8000/signup", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, email, password }),
+          });
+
+          const data = await res.json();
+
+          if (!res.ok) {
+            // FastAPI 422 returns detail as a list of field validation errors
+            if (Array.isArray(data.detail)) {
+              data.detail.forEach((err) => {
+                const field = err.loc && err.loc[err.loc.length - 1];
+                const cleanMsg = (err.msg || "Invalid value").replace(/^Value error,\s*/i, "");
+                const errorEl = document.getElementById(field + "-error");
+                if (errorEl) {
+                  errorEl.innerText = cleanMsg;
+                } else {
+                  msg.style.color = "#ef4444";
+                  msg.innerText = cleanMsg;
+                }
+              });
+            } else if (typeof data.detail === "string") {
+              // FastAPI 400 (e.g., duplicate email) returns detail as a string
+              if (data.detail.toLowerCase().includes("email")) {
+                document.getElementById("email-error").innerText = data.detail;
+              } else {
+                msg.style.color = "#ef4444";
+                msg.innerText = data.detail;
+              }
+            } else {
+              msg.style.color = "#ef4444";
+              msg.innerText = "Signup failed. Please check your inputs.";
+            }
+            return;
+          }
+
+          localStorage.setItem("user_id", data.user_id);
+          localStorage.setItem("user_name", name);
+          localStorage.setItem("show_welcome", "1");
+
+          msg.style.color = "#22c55e";
+          msg.innerText = "Account created! Taking you to practice...";
+          setTimeout(() => (window.location.href = "questions.html"), 1000);
+        } catch (err) {
+          msg.style.color = "#ef4444";
+          msg.innerText = "Something went wrong. Is the server running?";
+        }
+      }
+    </script>
+  </body>
 </html>
