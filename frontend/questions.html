@@ -44,16 +44,68 @@
 </div>
 
 <script>
+let allQuestions = [];
+
+// Render filtered questions into the table
+function renderQuestions(questions) {
+  const list = document.getElementById('questionsList');
+  list.innerHTML = '';
+
+  if (questions.length === 0) {
+    const emptyRow = document.createElement('tr');
+    emptyRow.innerHTML = '<td colspan="3">No questions match the selected filters.</td>';
+    list.appendChild(emptyRow);
+    return;
+  }
+
+  questions.forEach(q => {
+    const row = document.createElement('tr');
+    row.innerHTML = `<td>${q.title}</td><td>${q.topic}</td><td><span class="badge ${q.difficulty}">${q.difficulty}</span></td>`;
+    row.onclick = () => window.location.href = `editor.html?id=${q.id}`;
+    list.appendChild(row);
+  });
+}
+
+// Fill the Topic dropdown from the loaded questions
+function populateTopics(questions) {
+  const topicFilter = document.getElementById('topicFilter');
+  const uniqueTopics = [...new Set(questions.map(q => q.topic))].sort();
+
+  uniqueTopics.forEach(topic => {
+    const option = document.createElement('option');
+    option.value = topic;
+    option.textContent = topic;
+    topicFilter.appendChild(option);
+  });
+}
+
+// Filter questions whenever Topic or Difficulty changes
+function applyFilters() {
+  const selectedTopic = document.getElementById('topicFilter').value;
+  const selectedDifficulty = document.getElementById('difficultyFilter').value;
+
+  const filtered = allQuestions.filter(q => {
+    const matchesTopic = !selectedTopic || q.topic === selectedTopic;
+    const matchesDifficulty = !selectedDifficulty || q.difficulty === selectedDifficulty;
+    return matchesTopic && matchesDifficulty;
+  });
+
+  renderQuestions(filtered);
+}
+
+document.getElementById('topicFilter').addEventListener('change', applyFilters);
+document.getElementById('difficultyFilter').addEventListener('change', applyFilters);
+
 fetch('http://127.0.0.1:8000/questions')
   .then(res => res.json())
   .then(data => {
+    allQuestions = data;
+    populateTopics(allQuestions);
+    renderQuestions(allQuestions);
+  })
+  .catch(() => {
     const list = document.getElementById('questionsList');
-    data.forEach(q => {
-      const row = document.createElement('tr');
-      row.innerHTML = `<td>${q.title}</td><td>${q.topic}</td><td><span class="badge ${q.difficulty}">${q.difficulty}</span></td>`;
-      row.onclick = () => window.location.href = `editor.html?id=${q.id}`;
-      list.appendChild(row);
-    });
+    list.innerHTML = '<tr><td colspan="3">Could not load questions. Is the backend server running?</td></tr>';
   });
 </script>
 
